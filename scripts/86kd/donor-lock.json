@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "profile": "exact-donor",
+  "description": "Pinned source and patch identities for the hyperflare_86kd exact-donor exporter.",
+  "donor": {
+    "url": "https://github.com/a775828b-dot/hyperflare_86kd.git",
+    "commit": "85bbc2a967b8153d4af3e185d906b3ffe86e1bc2",
+    "license": "No license file or SPDX identifier is present at the pinned commit. This repository stores provenance identifiers and SHA-256 values only; prepare.py fetches the patch files at run time and does not redistribute their contents.",
+    "patches": [
+      {
+        "target": "flashinfer",
+        "path": "deploy/patches/flashinfer-pcie-sm120.patch",
+        "sha256": "c7c318c99a4634616d0ce069f73a03d1c8286060f4120f8c36be1ff7f1156795",
+        "size": 4532,
+        "hunks": 5,
+        "files": {
+          "flashinfer/experimental/b12x/comm/pcie/_collective_tuning.py": 4,
+          "flashinfer/experimental/b12x/comm/pcie/_preparation.py": 1
+        }
+      },
+      {
+        "target": "hyperflare-recipes",
+        "path": "deploy/patches/hyperflare-recipes-sm120-pcie.patch",
+        "sha256": "080ffe6b45118cd5767cf79274d93e9c474dfa8bfe41d4761dbeca61ea0c2878",
+        "size": 2562,
+        "hunks": 3,
+        "files": {
+          "hyperflare_recipes/components/mhc_overlap.py": 1,
+          "hyperflare_recipes/components/vocabulary_sampling.py": 1,
+          "hyperflare_recipes/recipes/deepseek41/decoder.py": 1
+        }
+      }
+    ]
+  },
+  "targets": [
+    {
+      "name": "flashinfer",
+      "url": "https://github.com/local-inference-lab/flashinfer.git",
+      "commit": "5a8ceed80ccc58e11a4d49ccc910f52967699c09",
+      "files": {
+        "flashinfer/experimental/b12x/comm/pcie/_collective_tuning.py": {
+          "pre_sha256": "fd7e352c5318bb1b759eb69aacc530d43a363b00f4b611b68fd27ae01518b25f",
+          "post_sha256": "49b7f40c4338ac3c0b34f1d71b59c2a0177355be6388d83dee6d2d1bbb563232"
+        },
+        "flashinfer/experimental/b12x/comm/pcie/_preparation.py": {
+          "pre_sha256": "300a255584b9af6f7044e6ae29ffff50bb22d79c33a0a96014ea35f080bbad1b",
+          "post_sha256": "05aeb3e24ee687463f043a29f416638feddf97b1caa0fe63c51923f09597a8aa"
+        }
+      }
+    },
+    {
+      "name": "hyperflare-recipes",
+      "url": "https://github.com/local-inference-lab/hyperflare-recipes.git",
+      "commit": "20e360ba903f56d870eb05b2baaa84f2553c9d9a",
+      "files": {
+        "hyperflare_recipes/components/mhc_overlap.py": {
+          "pre_sha256": "187335b3c17bbef227e7f43c1645ede7eadf887224389bc982eea209d4fd2e1f",
+          "post_sha256": "37922d3b0ae49e506331f0fb7a2580fe8c23637b2ac192f87343b08670d4516a"
+        },
+        "hyperflare_recipes/components/vocabulary_sampling.py": {
+          "pre_sha256": "832881aa401f812851dad0b52808d5763dd7e24b73aefa4e1e1f93ad3e9554c0",
+          "post_sha256": "b58843c11d679730a2715d37f16059e525dd726ecd5c4c0002d140db80a70e27"
+        },
+        "hyperflare_recipes/recipes/deepseek41/decoder.py": {
+          "pre_sha256": "bc0697088ba103092bd0c875a44e52c6de0d92b55f91709f621c2fe44bf4a84a",
+          "post_sha256": "d27621257b84912ce2add42d06451ad125845d69b6c55ba7f137df7046a6811c"
+        }
+      }
+    }
+  ],
+  "helios": {
+    "url": "https://github.com/NVIDIA/hyperflare-inference.git",
+    "commit": "3d1614ccf524c9ab3f326335c1611d498ef89136",
+    "patched": false
+  },
+  "compatibility": {
+    "v073_head": "026d20da3e6e043a0da8268be737b6e416006fba",
+    "v073_export_flashinfer_pin": "de3a55e7a78a99c1a0b4d33f4242d22e884fbcca",
+    "exact_exporter_flashinfer_pin": "5a8ceed80ccc58e11a4d49ccc910f52967699c09",
+    "pins_mixable": false,
+    "note": "The v0.7.3 preparation dependency pins FlashInfer de3a55e7 and imports b12x._lib.device_constants. That module is absent at the exact-exporter pin, so the two preparation pins are separate. The v0.7.3 serving runtime does not execute this exporter."
+  }
+}
